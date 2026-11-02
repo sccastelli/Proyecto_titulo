@@ -1,0 +1,90 @@
+# Entornos y archivos temporales
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+
+# Datos clínicos y de pacientes
+*.csv
+*.xlsx
+*.xls
+*.svs
+*.xml
+*.h5
+*.hdf5
+*.parquet
+
+# Modelos, embeddings y checkpoints
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.joblib
+*.pkl
+*.bin
+
+# Credenciales
+.env
+.env.*
+*.key
+*.pem
+token*
+*credentials*
+
+# Registros de ejecución
+*.log
+
+# Datos y artefactos de modelos descargados
+titan/.venv/
+titan/models/
+titan/checkpoints/
+
+# Archivos de pacientes y listas de biopsias
+preparacion/lista_svs.txt
+preparacion/lista_xml.txt
+resultados/embeddings_por_caso/
+resultados/embeddings_por_wsi/
+
+# Predicciones individuales
+*predicciones*
+*predictions*
+*split_cases*
+
+# Datos experimentales sensibles
+modelo_multimodal/data/
+
+# Imágenes y visualizaciones derivadas de biopsias
+resultados/comparacion_filtros_00083/
+resultados/deteccion_cores_00083/
+resultados/prueba_patches_00083/
+resultados/prueba_tejido_00083/
+resultados/revision_visual_00083/
+resultados/conch_prueba/
+resultados/conch_prueba_mask/
+
+# Código y archivos externos de TITAN
+# Se documentará su instalación desde la fuente oficial
+titan/
+
+# Evitar publicar configuraciones con rutas o información interna
+resultados/cierre_experimental/07_documentacion/entorno.txt
+resultados/cierre_experimental/07_documentacion/inventario_archivos.txt
+
+# Dashboard: no subir a GitHub
+dashboard_memoria/
+
+# Imágenes médicas adicionales
+resultados/revision_visual_00083_mask/
+resultados/visualizacion_embeddings_00996/
+
+# Resultados históricos y duplicados
+resultados/cierre_experimental/08_historico/
+resultados/evaluacion_final_hito2_refit/
+resultados/explicabilidad_shap/
+resultados/analisis_calibracion_errores/
+
+# No publicar scripts destinados a generar dashboards
+scripts/generar_dashboard_memoria.py
