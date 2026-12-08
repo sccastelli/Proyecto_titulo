@@ -107,20 +107,53 @@ La reducción a una dimensionalidad común facilita la comparación experimental
 
 No implica que los componentes principales de ambos modelos sean equivalentes ni que representen las mismas características histopatológicas.
 
-### 3.6. Recursos oficiales
+
+### 3.6. Recursos oficiales y publicaciones científicas
 
 Los modelos fundacionales utilizados fueron desarrollados por terceros.
 
-- CONCH: https://github.com/mahmoodlab/CONCH
-- TITAN: https://huggingface.co/MahmoodLab/TITAN
+#### CONCH — Mahmood Lab
 
-Para PRISM2 se debe consultar su implementación oficial y los requisitos de acceso correspondientes al modelo utilizado.
+- [Repositorio oficial](https://github.com/mahmoodlab/CONCH)
+- [Modelo en Hugging Face](https://huggingface.co/MahmoodLab/CONCH)
+- [Artículo científico — Nature Medicine, 2024](https://doi.org/10.1038/s41591-024-02856-4)
 
-Los pesos originales no se distribuyen en este repositorio.
+#### TITAN — Mahmood Lab
 
-El acceso y utilización de los modelos debe respetar sus respectivas licencias y condiciones de uso.
+- [Repositorio oficial](https://github.com/mahmoodlab/TITAN)
+- [Modelo en Hugging Face](https://huggingface.co/MahmoodLab/TITAN)
+- [Artículo científico — Nature Medicine, 2025](https://doi.org/10.1038/s41591-025-03982-3)
 
----
+TITAN utiliza CONCH v1.5 como extractor de características regionales.
+
+#### PRISM2 — Paige AI y Microsoft Research
+
+- [Modelo oficial en Hugging Face](https://huggingface.co/paige-ai/Prism2)
+- [Documentación y ejemplos de implementación](https://huggingface.co/paige-ai/Prism2/blob/main/README.md)
+- [Artículo científico — Nature Medicine, 2026](https://doi.org/10.1038/s41591-026-04521-4)
+- [Código oficial de evaluación mediante linear probing](https://doi.org/10.5281/zenodo.19056118)
+
+#### Virchow2 — Paige AI
+
+- [Modelo oficial en Hugging Face](https://huggingface.co/paige-ai/Virchow2)
+
+Virchow2 se utiliza como extractor de características regionales dentro del flujo de procesamiento de PRISM2.
+
+#### SHAP
+
+- [Repositorio oficial](https://github.com/shap/shap)
+- [Documentación oficial](https://shap.readthedocs.io/)
+- [Artículo original — A Unified Approach to Interpreting Model Predictions, 2017](https://arxiv.org/abs/1705.07874)
+
+#### Condiciones de acceso y uso
+
+Los pesos originales de los modelos fundacionales no se distribuyen en este repositorio.
+
+Su descarga puede requerir autenticación, autorización previa y aceptación de las condiciones de uso en Hugging Face.
+
+La utilización de estos modelos debe respetar sus respectivas licencias y restricciones de investigación académica.
+
+El código completo de entrenamiento original de PRISM2 no está disponible públicamente. Sin embargo, sus pesos, documentación y ejemplos de inferencia están disponibles a través de sus recursos oficiales.
 
 ## 4. Conjunto de datos
 
