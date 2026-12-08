@@ -87,6 +87,7 @@ def crear_preprocesador():
         ),
     ])
 
+
     return ColumnTransformer([
         ("num", numeric_transformer, numeric_features),
         ("cat", categorical_transformer, categorical_features),

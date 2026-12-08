@@ -88,3 +88,23 @@ resultados/analisis_calibracion_errores/
 
 # No publicar scripts destinados a generar dashboards
 scripts/generar_dashboard_memoria.py
+
+# Respaldos comprimidos
+*.tar.gz
+*.zip
+
+# PRISM2: datos, modelos y resultados
+prism2/.venv/
+prism2/embeddings/
+prism2/logs/
+prism2/resultados/
+prism2/models/
+prism2/checkpoints/
+
+# Resultados experimentales locales
+resultados_finales_cierre/
+resultados/baseline_tabular/
+resultados/explicabilidad_shap_oof/
+
+# Documentacion interna
+resultados/cierre_experimental/07_documentacion/
