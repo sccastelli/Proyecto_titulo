@@ -3,135 +3,122 @@
 
 **Proyecto de Título — Ingeniería, Universidad de los Andes**
 
-**Autora:** Sofía Castelli
-**Estado:** Investigación académica en desarrollo
-**Última actualización:** Noviembre de 2026
+**Autora:** Sofía Castelli  
+**Profesor guía:** Miguel Carrasco  
+**Estado:** Etapa experimental finalizada; memoria en redacción  
+**Última actualización:** 8 de diciembre de 2026
 
 ---
 
 ## 1. Descripción del proyecto
 
-Este repositorio contiene el código y la documentación de una investigación sobre la clasificación de grupos de grado histopatológico (*Grade Groups*, GG) en biopsias prostáticas mediante modelos de aprendizaje automático.
+Este repositorio contiene las implementaciones desarrolladas durante una investigación académica sobre modelos fundacionales de histopatología y estrategias de integración multimodal aplicadas a la clasificación de Grade Group (GG) prostático.
 
-El trabajo estudia la posibilidad de combinar dos fuentes de información:
+La investigación tiene un enfoque principalmente teórico, metodológico y explicativo. Busca comprender el funcionamiento de los modelos fundacionales, estudiar sus representaciones visuales y analizar su comportamiento al incorporar información clínica.
 
-- **Información visual:** representaciones extraídas de imágenes histopatológicas digitalizadas mediante modelos fundacionales.
-- **Información clínica:** variables tabulares asociadas a los pacientes.
+Los experimentos constituyen una aplicación exploratoria sobre una cohorte limitada de pacientes, destinada a complementar el estudio conceptual de los modelos.
 
-El objetivo es evaluar si la integración de ambas modalidades mejora la clasificación respecto de utilizar exclusivamente información histopatológica.
+Se consideran dos modalidades de información:
 
-La investigación tiene un enfoque principalmente metodológico y exploratorio. Los experimentos realizados constituyen una prueba de concepto sobre una cohorte limitada, no un sistema de diagnóstico clínico.
+- Información visual: representaciones obtenidas de imágenes histopatológicas digitalizadas.
+- Información clínica: variables tabulares asociadas a los pacientes.
 
-**Este proyecto no está diseñado ni validado para uso médico o diagnóstico.**
+La investigación estudia los modelos fundacionales TITAN y PRISM2, sus mecanismos de representación visual y su utilización mediante clasificadores posteriores de aprendizaje automático.
 
----
-
-## 2. Objetivos
-
-### Objetivo general
-
-Estudiar y evaluar una metodología multimodal para la clasificación de Grade Group prostático, integrando representaciones visuales obtenidas mediante modelos fundacionales de histopatología con variables clínicas.
-
-### Objetivos específicos
-
-1. Caracterizar y preparar un conjunto de datos de biopsias prostáticas digitalizadas y sus variables clínicas.
-2. Implementar un procedimiento de extracción de representaciones visuales mediante TITAN.
-3. Construir modelos de clasificación visuales, clínicos y multimodales.
-4. Evaluar su desempeño mediante validación cruzada.
-5. Analizar el aporte de las variables clínicas y las limitaciones del enfoque.
-6. Establecer una base reproducible para investigaciones posteriores.
+**Este proyecto no constituye un sistema de diagnóstico médico ni ha sido validado para uso clínico.**
 
 ---
 
-## 3. Modelos y fundamentos
+## 2. Objetivos de la investigación
 
-### 3.1. CONCH
+### 2.1. Objetivo general
 
-CONCH es un modelo fundacional para histopatología que permite obtener representaciones de regiones de imágenes microscópicas.
+Estudiar modelos fundacionales de histopatología y estrategias de integración multimodal para comprender su funcionamiento y analizar su aplicación exploratoria a la clasificación de Grade Group prostático.
 
-En el flujo de trabajo utilizado, participa en la extracción de características de los parches histológicos que posteriormente se procesan mediante TITAN.
+### 2.2. Objetivos específicos
 
-### 3.2. TITAN
+1. Estudiar los fundamentos de la patología digital y los modelos fundacionales aplicados a imágenes histopatológicas.
+2. Caracterizar y preparar un conjunto de datos de biopsias prostáticas digitalizadas y variables clínicas.
+3. Implementar procedimientos de extracción de representaciones visuales mediante TITAN y PRISM2.
+4. Estudiar estrategias de reducción dimensional e integración multimodal.
+5. Comparar clasificadores visuales y multimodales mediante un protocolo experimental controlado.
+6. Analizar la estabilidad, incertidumbre y limitaciones de los resultados.
+7. Examinar la contribución de las modalidades visual y clínica mediante técnicas de explicabilidad.
+8. Establecer una base metodológica reproducible para investigaciones posteriores.
 
-TITAN es un modelo fundacional diseñado para generar representaciones de imágenes histopatológicas completas (*Whole-Slide Images*, WSI).
+---
 
-En este proyecto se utiliza para transformar la información visual de las biopsias en vectores numéricos que pueden emplearse en modelos de clasificación.
+## 3. Fundamentos y modelos utilizados
 
-La representación visual obtenida tiene 768 dimensiones por caso en el conjunto de datos consolidado.
+### 3.1. Patología digital
 
-Para algunos experimentos, estas representaciones se reducen a 32 componentes mediante análisis de componentes principales (PCA).
+La patología digital permite representar preparaciones histológicas mediante imágenes digitalizadas de alta resolución, conocidas como Whole-Slide Images (WSI).
 
-**Importante:** TITAN es un modelo previamente desarrollado por terceros. Este repositorio contiene el código propio de integración y evaluación, pero no redistribuye sus pesos.
+Debido a sus dimensiones, estas imágenes requieren procedimientos específicos de procesamiento, entre ellos:
 
-### 3.3. Recursos oficiales
+- Identificación de regiones con tejido.
+- Extracción de parches.
+- Obtención de representaciones regionales.
+- Agregación de información visual.
+- Construcción de representaciones globales.
 
-Los modelos fundacionales utilizados en esta investigación fueron desarrollados por terceros.
+Este proyecto utiliza modelos fundacionales previamente entrenados para obtener representaciones numéricas de las imágenes histopatológicas.
 
-Para reproducir la extracción de características visuales, se deben obtener sus implementaciones y pesos desde las fuentes oficiales:
+### 3.2. CONCH
 
-- **CONCH:** [Repositorio oficial de CONCH](https://github.com/mahmoodlab/CONCH).
-- **TITAN:** [Modelo TITAN en Hugging Face](https://huggingface.co/MahmoodLab/TITAN).
+CONCH es un modelo fundacional visual-lingüístico desarrollado para aplicaciones de patología computacional.
 
-El acceso y uso de estos modelos debe respetar sus respectivas licencias. Sus pesos no están incluidos en este repositorio.
+Dentro del flujo de trabajo de TITAN, participa en la extracción de características de regiones histopatológicas.
 
-### 3.4. Clasificación visual y multimodal
+Su utilización permite transformar parches de imágenes microscópicas en representaciones numéricas que posteriormente pueden ser procesadas por modelos de representación global.
 
-Se distinguen dos configuraciones principales.
+### 3.3. TITAN
 
-#### Modelo visual
+TITAN es un modelo fundacional diseñado para generar representaciones de imágenes histopatológicas completas.
 
-Utiliza únicamente características obtenidas a partir de imágenes histopatológicas.
+En esta investigación se utiliza como extractor de características visuales, aprovechando representaciones aprendidas durante su entrenamiento previo.
 
-```text
-Biopsias digitalizadas (WSI)
-            |
-            v
-   Extracción de parches
-            |
-            v
-       CONCH / TITAN
-            |
-            v
-    Embedding visual
-            |
-            v
-          PCA32
-            |
-            v
-      Clasificador
-            |
-            v
-       Grade Group
-```
+El conjunto de datos consolidado contiene embeddings TITAN de 768 dimensiones por paciente.
 
-#### Modelo multimodal
+Los pesos originales del modelo no se entrenan nuevamente como parte de la comparación experimental final.
 
-Combina las características visuales con variables clínicas tabulares.
+### 3.4. PRISM2
 
-```text
-   WSI histopatológica       Variables clínicas
-           |                        |
-           v                        v
-    Embedding TITAN          Preprocesamiento
-           |                        |
-           v                        |
-         PCA32                      |
-           |                        |
-           +-----------+------------+
-                       |
-                       v
-                Fusión de datos
-                       |
-                       v
-                  Clasificador
-                       |
-                       v
-                  Grade Group
-```
+PRISM2 es un modelo fundacional de patología computacional que integra mecanismos de representación visual y procesamiento multimodal.
 
-La denominación *multimodal* corresponde a la información utilizada por el clasificador final.
+Su incorporación permite estudiar una segunda estrategia de representación histopatológica y comparar su comportamiento con TITAN bajo condiciones experimentales comunes.
 
-Un modelo fundacional puede haber sido entrenado de forma multimodal, pero un clasificador que utiliza únicamente sus embeddings visuales se considera visual en esta evaluación.
+En el conjunto de datos consolidado, las representaciones PRISM2 contienen 2.560 dimensiones por paciente.
+
+La implementación se encuentra en el directorio `prism2/scripts/`.
+
+### 3.5. Comparación de representaciones
+
+| Característica | TITAN | PRISM2 |
+|---|---:|---:|
+| Dimensiones originales por paciente | 768 | 2.560 |
+| Componentes PCA | 32 | 32 |
+| Pacientes evaluados | 79 | 79 |
+| Variables clínicas | 2 | 2 |
+| Clasificadores finales | LR y SVM | LR y SVM |
+| Escenarios de clasificación | 4 y 5 clases | 4 y 5 clases |
+
+La reducción a una dimensionalidad común facilita la comparación experimental entre ambas representaciones.
+
+No implica que los componentes principales de ambos modelos sean equivalentes ni que representen las mismas características histopatológicas.
+
+### 3.6. Recursos oficiales
+
+Los modelos fundacionales utilizados fueron desarrollados por terceros.
+
+- CONCH: https://github.com/mahmoodlab/CONCH
+- TITAN: https://huggingface.co/MahmoodLab/TITAN
+
+Para PRISM2 se debe consultar su implementación oficial y los requisitos de acceso correspondientes al modelo utilizado.
+
+Los pesos originales no se distribuyen en este repositorio.
+
+El acceso y utilización de los modelos debe respetar sus respectivas licencias y condiciones de uso.
 
 ---
 
@@ -139,343 +126,803 @@ Un modelo fundacional puede haber sido entrenado de forma multimodal, pero un cl
 
 ### 4.1. Cohorte experimental
 
-La evaluación consolidada utiliza **79 pacientes** con información histopatológica y clínica disponible.
+La evaluación consolidada utiliza 79 pacientes con representaciones histopatológicas y variables clínicas disponibles para ambos modelos fundacionales.
 
-Las imágenes originales corresponden a archivos WSI en formato `.svs`.
+Las imágenes originales corresponden a biopsias prostáticas digitalizadas en formato `.svs`.
 
-La cohorte es reducida y presenta desbalance entre los grupos de grado, por lo que los resultados deben interpretarse como evidencia exploratoria.
+La unidad de análisis de la evaluación final corresponde al paciente o caso consolidado.
 
 ### 4.2. Variable objetivo
 
-Inicialmente se trabajó con cinco Grade Groups.
+La variable objetivo corresponde al Grade Group prostático.
 
-Posteriormente, siguiendo las decisiones metodológicas de la investigación, se agruparon GG4 y GG5 en una única categoría.
+Se estudian dos escenarios experimentales:
 
-La clasificación final considera cuatro clases:
+- Clasificación de cinco Grade Groups originales.
+- Clasificación de cuatro clases mediante la agrupación de GG4 y GG5.
 
-| Clase experimental |    Pacientes |
-| ------------------ | -----------: |
-| GG1                |           11 |
-| GG2                |           36 |
-| GG3                |           14 |
-| GG4 + GG5          |           18 |
-| **Total**    | **79** |
+| Grade Group | Cinco clases | Cuatro clases |
+|---|---:|---:|
+| GG1 | 11 | 11 |
+| GG2 | 36 | 36 |
+| GG3 | 14 | 14 |
+| GG4 | 12 | — |
+| GG5 | 6 | — |
+| GG4 + GG5 | — | 18 |
+| Total | 79 | 79 |
 
-Esta agrupación busca disponer de una mayor cantidad de observaciones en la categoría de mayor grado.
+La agrupación de GG4 y GG5 constituye una decisión experimental destinada a estudiar el efecto de modificar la definición de la variable objetivo frente al desbalance de clases.
+
+No implica que ambos grupos sean clínicamente equivalentes.
 
 ### 4.3. Variables clínicas
 
-La configuración clínica principal utiliza:
+La configuración multimodal final utiliza:
 
-- Edad al diagnóstico.
-- Diagnóstico clínico, con el preprocesamiento correspondiente.
+| Variable | Tipo |
+|---|---|
+| `age_at_diagnosis_pnb` | Numérica |
+| `clinical_diagnosis_group` | Categórica |
 
-Se excluyó el número de *cores* de biopsia como predictor en la evaluación final.
+El número de cores de biopsia fue excluido de la comparación experimental principal.
 
-Algunos experimentos históricos exploraron conjuntos de variables más amplios. Esos resultados deben distinguirse de la configuración principal, debido al posible riesgo de incorporar información relacionada directamente con la variable objetivo.
+Durante el desarrollo se exploraron conjuntos de variables más amplios. Estas configuraciones corresponden a experimentos históricos y deben distinguirse de la evaluación consolidada.
 
-**Precaución metodológica:** antes de reutilizar variables clínicas, es necesario verificar su procedencia temporal y confirmar que estaban disponibles en el momento de predicción previsto.
+La procedencia temporal de las variables clínicas debe verificarse antes de plantear cualquier aplicación predictiva.
 
-Esto es especialmente relevante para evitar fugas de información (*data leakage*).
+### 4.4. Confidencialidad
 
-### 4.4. Privacidad y disponibilidad
+No se distribuyen en este repositorio:
 
-Los datos clínicos, imágenes histopatológicas, embeddings individuales y predicciones identificables no se distribuyen en este repositorio.
+- Imágenes histopatológicas originales.
+- Datos clínicos individuales.
+- Identificadores de pacientes.
+- Embeddings individuales.
+- Predicciones individuales.
+- Archivos SHAP asociados a pacientes.
+- Pesos de modelos entrenados con datos restringidos.
 
-Su acceso requiere las autorizaciones institucionales correspondientes.
-
-Por lo tanto, el repositorio permite revisar el código y la metodología, pero la reproducción completa de los experimentos requiere disponer del conjunto de datos autorizado.
+La reproducción completa requiere acceso institucional autorizado a los datos originales.
 
 ---
 
-## 5. Estructura del repositorio
+## 5. Arquitectura metodológica
 
-El proyecto se organiza en las siguientes carpetas principales:
+### 5.1. Flujo general
 
-```text
-memoria_tdt/
-│
-├── README.md
-├── .gitignore
-│
-├── scripts/
-│   ├── crear_dataset_multimodal.py
-│   ├── crear_dataset_fusion_multimodal.py
-│   ├── procesar_titan_masivo.py
-│   ├── entrenar_titan_only_pca32.py
-│   ├── evaluacion_4clases_sin_cores.py
-│   ├── comparar_modelos_simples_nested_4gg.py
-│   ├── ablacion_clinica_4gg.py
-│   ├── permutacion_clinica_4gg.py
-│   ├── cerrar_experimentos.py
-│   └── ...
-│
-├── modelo_multimodal/
-│   └── src/
-│       ├── dataset.py
-│       ├── modelo.py
-│       ├── entrenar_visual_cv.py
-│       ├── entrenar_multimodal_cv.py
-│       └── ...
-│
-└── resultados/
-    └── cierre_experimental/
-        └── 06_graficos/
+```mermaid
+flowchart TD
+    A[Imagen histopatológica WSI] --> B[Preprocesamiento visual]
+    B --> C[TITAN]
+    B --> D[PRISM2]
+    C --> E[Embedding 768 dimensiones]
+    D --> F[Embedding 2560 dimensiones]
+    E --> G[PCA 32 componentes]
+    F --> H[PCA 32 componentes]
+    I[Variables clínicas] --> J[Preprocesamiento clínico]
+    G --> K[Configuración visual o multimodal]
+    H --> K
+    J --> K
+    K --> L[Regresión logística o SVM]
+    L --> M[Predicción Grade Group]
+    M --> N[Evaluación OOF]
+    N --> O[Análisis estadístico]
+    N --> P[Explicabilidad SHAP]
 ```
 
-Las carpetas locales `preparacion/` y `titan/` pueden existir en el entorno de trabajo, pero su contenido no se distribuye en este repositorio.
+### 5.2. Preparación histopatológica
 
-La carpeta `dashboard_memoria/` también está excluida deliberadamente.
+El flujo experimental contempla:
 
----
-
-## 6. Preparación de las imágenes
-
-El flujo experimental contempla las siguientes etapas:
-
-1. Revisión de las WSI disponibles.
+1. Revisión de las imágenes WSI disponibles.
 2. Verificación de magnificación y resolución.
 3. Detección de regiones con tejido.
 4. Extracción de parches histopatológicos.
-5. Obtención de características mediante CONCH.
-6. Procesamiento mediante TITAN.
-7. Consolidación de representaciones a nivel de caso.
-8. Cruce con la información clínica autorizada.
+5. Obtención de representaciones visuales.
+6. Consolidación de embeddings por caso.
+7. Vinculación con las variables clínicas autorizadas.
 
-Entre los scripts relevantes se encuentran:
+Los procedimientos específicos de extracción dependen de la arquitectura de cada modelo fundacional.
+
+### 5.3. Reducción dimensional mediante PCA
+
+Los embeddings originales poseen una dimensionalidad elevada en relación con el tamaño de la cohorte.
+
+Por este motivo, la evaluación final utiliza análisis de componentes principales (PCA) para reducir ambas representaciones visuales a 32 componentes.
+
+El procedimiento contempla:
+
+1. Estandarización de las características visuales.
+2. Ajuste de PCA utilizando los datos de entrenamiento.
+3. Transformación de los datos de entrenamiento y evaluación.
+
+PCA se ajusta de forma independiente dentro de las particiones correspondientes de validación cruzada.
+
+No se ajusta utilizando conjuntamente pacientes de entrenamiento y evaluación.
+
+### 5.4. Preprocesamiento clínico
+
+La variable numérica se procesa mediante:
+
+- Imputación por mediana.
+- Estandarización.
+
+La variable categórica se procesa mediante:
+
+- Imputación por la categoría más frecuente.
+- Codificación One-Hot.
+- Manejo de categorías desconocidas durante la evaluación.
+
+Estos procedimientos se integran en el pipeline de clasificación.
+
+### 5.5. Configuración visual
+
+El clasificador recibe exclusivamente los 32 componentes principales obtenidos a partir de las representaciones histopatológicas.
 
 ```text
-scripts/revisar_magnificacion.py
-scripts/detectar_tejido.py
-scripts/auditar_tejido.py
-scripts/extraer_conch_prueba.py
-scripts/procesar_titan_masivo.py
-scripts/agregar_embeddings_por_caso.py
-scripts/crear_dataset_fusion_multimodal.py
+Embedding visual
+       |
+Estandarización
+       |
+      PCA
+       |
+32 componentes
+       |
+Clasificador
+       |
+Grade Group
 ```
 
-La extracción de embeddings requiere acceso a las imágenes originales, a los pesos autorizados de los modelos fundacionales y a un entorno computacional compatible.
+### 5.6. Configuración multimodal
+
+El clasificador recibe una representación conjunta formada por los componentes visuales y las variables clínicas transformadas.
+
+```text
+Embedding visual       Variables clínicas
+       |                       |
+Estandarización        Preprocesamiento
+       |                       |
+      PCA                      |
+       |                       |
+32 componentes                 |
+       |                       |
+       +-----------+-----------+
+                   |
+             Concatenación
+                   |
+              Clasificador
+                   |
+              Grade Group
+```
+
+La integración corresponde a una estrategia de fusión a nivel de características.
+
+La denominación multimodal se refiere a las entradas utilizadas por el clasificador posterior, independientemente de las modalidades empleadas durante el entrenamiento original del modelo fundacional.
 
 ---
 
-## 7. Diseño experimental
+## 6. Clasificadores
 
-### 7.1. Validación cruzada
+### 6.1. Regresión logística
 
-Se utilizan cinco folds externos estratificados para evaluar los modelos sobre pacientes no utilizados durante su entrenamiento.
+La regresión logística se utiliza como clasificador multiclase sobre las representaciones visuales o multimodales.
 
-La estratificación busca preservar, en la medida de lo posible, la distribución de las clases.
+Configuración experimental:
 
-Los procedimientos de preprocesamiento que aprenden parámetros a partir de los datos, incluyendo escalamiento y PCA, deben ajustarse exclusivamente sobre los datos de entrenamiento de cada fold.
+- Número máximo de iteraciones: 3.000.
+- Ponderación balanceada de clases.
+- Semilla aleatoria: 42.
 
-### 7.2. Modelos evaluados
+Valores evaluados para el parámetro de regularización C:
 
-Se implementaron distintas familias de clasificadores:
+```text
+0.01, 0.1, 1.0, 10.0
+```
 
-- Redes neuronales con información exclusivamente visual.
-- Redes neuronales con información clínica.
-- Redes neuronales con fusión multimodal.
-- Regresión logística.
-- Máquinas de vectores de soporte (SVM).
+### 6.2. Máquinas de vectores de soporte
 
-Los experimentos clásicos de regresión logística y SVM incorporan una búsqueda interna de hiperparámetros.
+Se utiliza SVM con kernel de base radial (RBF).
 
-### 7.3. Métricas
+Configuración experimental:
 
-Las métricas principales son:
+- Kernel RBF.
+- Ponderación balanceada de clases.
+- Estimación de probabilidades habilitada.
+- Semilla aleatoria: 42.
+
+Hiperparámetros evaluados:
+
+```text
+C:     0.1, 1.0, 10.0
+Gamma: scale, 0.01, 0.1
+```
+
+### 6.3. Experimentos históricos
+
+Durante el desarrollo también se estudiaron:
+
+- Clasificadores exclusivamente clínicos.
+- Redes neuronales visuales.
+- Redes neuronales multimodales.
+- Estrategias de pooling.
+- Mecanismos de atención.
+- Fusión mediante mecanismos de compuertas.
+- Funciones de pérdida ordinal.
+- Ablación de variables clínicas.
+- Diferentes configuraciones de PCA.
+
+Estas implementaciones se conservan como antecedentes metodológicos.
+
+No forman parte de la matriz principal de 16 configuraciones utilizada para la comparación final entre TITAN y PRISM2.
+
+---
+
+## 7. Diseño experimental final
+
+### 7.1. Configuraciones
+
+La evaluación principal considera cuatro dimensiones experimentales:
+
+| Dimensión | Alternativas |
+|---|---|
+| Modelo fundacional | TITAN / PRISM2 |
+| Modalidad | Visual / Visual + Clínica |
+| Clasificador | LR / SVM |
+| Variable objetivo | 5 clases / 4 clases |
+
+Esto genera un total de:
+
+```text
+2 modelos x 2 modalidades x 2 clasificadores x 2 escenarios
+= 16 configuraciones experimentales
+```
+
+Para cada escenario se evalúan las siguientes configuraciones:
+
+| ID | Representación | Modalidad | Clasificador |
+|---|---|---|---|
+| E1 | TITAN | Visual | LR |
+| E2 | TITAN | Multimodal | LR |
+| E3 | TITAN | Visual | SVM |
+| E4 | TITAN | Multimodal | SVM |
+| E5 | PRISM2 | Visual | LR |
+| E6 | PRISM2 | Multimodal | LR |
+| E7 | PRISM2 | Visual | SVM |
+| E8 | PRISM2 | Multimodal | SVM |
+
+### 7.2. Validación cruzada anidada
+
+Se utiliza un protocolo de validación cruzada anidada.
+
+- Cinco folds externos estratificados.
+- Tres folds internos estratificados.
+- Semilla externa: 42.
+- Semilla interna: 42 más el número de fold.
+- Selección de hiperparámetros mediante balanced accuracy.
+
+Los folds internos permiten seleccionar hiperparámetros utilizando exclusivamente los pacientes de entrenamiento del fold externo.
+
+La evaluación final se realiza sobre pacientes no utilizados para ajustar el clasificador correspondiente.
+
+Los procedimientos de escalamiento, imputación, codificación y PCA forman parte del pipeline y se ajustan dentro de las particiones de entrenamiento correspondientes.
+
+### 7.3. Predicciones fuera de muestra
+
+Las predicciones Out-of-Fold (OOF) permiten obtener una predicción por paciente para cada configuración experimental.
+
+Cada predicción se obtiene mediante un clasificador que no fue entrenado con ese paciente.
+
+La comparación principal utiliza las predicciones OOF consolidadas.
+
+### 7.4. Métricas
+
+Se consideran las siguientes métricas:
 
 - Accuracy.
 - Balanced accuracy.
+- Precision macro.
+- Recall macro.
 - F1-macro.
-- AUC multiclase, calculada mediante una estrategia One-vs-Rest.
+- AUC multiclase One-vs-Rest.
+- Matrices de confusión.
 
-Debido al desbalance entre clases, F1-macro y balanced accuracy son especialmente relevantes para interpretar el desempeño.
+Balanced accuracy y F1-macro resultan especialmente relevantes debido al desbalance de la cohorte.
 
----
+### 7.5. Análisis complementarios
 
-## 8. Resultados experimentales
+La evaluación incluye:
 
-Los siguientes resultados corresponden a la evaluación consolidada de **cuatro clases, sin número de cores como predictor**.
-
-### 8.1. Redes neuronales
-
-| Modelo                 |         Accuracy | Balanced accuracy |         F1-macro |    AUC |
-| ---------------------- | ---------------: | ----------------: | ---------------: | -----: |
-| Clínico enriquecido   |           0.2405 |            0.2300 |           0.2109 | 0.4989 |
-| **TITAN PCA32**  | **0.4810** |  **0.4817** | **0.4683** | 0.6641 |
-| Multimodal original    |           0.3418 |            0.3332 |           0.3205 | 0.6086 |
-| Multimodal enriquecido |           0.3291 |            0.3727 |           0.3380 | 0.6383 |
-
-El modelo visual basado en TITAN PCA32 obtuvo el mayor F1-macro entre las configuraciones neuronales evaluadas.
-
-### 8.2. Regresión logística y SVM
-
-| Modelo           | Accuracy | Balanced accuracy | F1-macro |    AUC |
-| ---------------- | -------: | ----------------: | -------: | -----: |
-| TITAN + LR       |   0.4051 |            0.3688 |   0.3661 | 0.6746 |
-| Multimodal + LR  |   0.4051 |            0.3688 |   0.3665 | 0.6740 |
-| TITAN + SVM      |   0.3544 |            0.3814 |   0.3535 | 0.5735 |
-| Multimodal + SVM |   0.3544 |            0.3814 |   0.3535 | 0.5740 |
-
-En estos experimentos, la incorporación de variables clínicas produjo cambios mínimos respecto de los clasificadores exclusivamente visuales.
-
-### 8.3. Análisis del aporte clínico
-
-Se realizaron experimentos de ablación y permutación para examinar cuánto influían las variables clínicas en las predicciones.
-
-Los resultados sugieren que, bajo la configuración evaluada, el modelo dependía principalmente de las representaciones visuales.
-
-Esto no demuestra que la información clínica carezca de valor para la clasificación prostática.
-
-Indica que **las variables clínicas disponibles y la estrategia de integración implementada no aportaron una mejora consistente en esta cohorte**.
+- Comparación visual frente a multimodal.
+- Comparación TITAN frente a PRISM2.
+- Estabilidad del desempeño entre folds.
+- Análisis de cambios individuales de clasificación.
+- Bootstrap pareado sobre predicciones OOF.
+- Análisis comparativo de explicabilidad mediante SHAP.
 
 ---
 
-## 9. Reproducción de los experimentos
+## 8. Resultados experimentales principales
 
-Para reproducir esta investigación se requiere acceso autorizado a las imágenes histopatológicas y a los datos clínicos, además de las implementaciones oficiales de CONCH y TITAN.
+Los resultados corresponden a una evaluación interna y exploratoria.
 
-### 9.1. Datos necesarios
+Las métricas se presentan en porcentajes.
 
-El procedimiento utiliza tres elementos principales:
+### 8.1. Clasificación de cinco clases
 
-- **Imágenes WSI:** biopsias histopatológicas digitalizadas.
-- **Variables clínicas:** información tabular asociada a cada paciente.
-- **Etiquetas Grade Group:** clasificación de referencia utilizada para entrenar y evaluar los modelos.
+| Modelo | Accuracy | Balanced accuracy | F1-macro | AUC |
+|---|---:|---:|---:|---:|
+| TITAN + LR | 36.71 | 34.96 | 34.57 | 64.89 |
+| TITAN + Clínica + LR | 39.24 | 37.18 | 36.74 | 65.38 |
+| TITAN + SVM | 39.24 | 29.26 | 30.11 | 49.30 |
+| TITAN + Clínica + SVM | 39.24 | 29.26 | 30.11 | 49.19 |
+| PRISM2 + LR | 35.44 | 30.21 | 30.85 | 59.93 |
+| PRISM2 + Clínica + LR | 35.44 | 30.21 | 30.85 | 59.75 |
+| PRISM2 + SVM | 35.44 | 29.34 | 28.89 | 52.52 |
+| PRISM2 + Clínica + SVM | 36.71 | 29.89 | 29.51 | 52.53 |
 
-Las imágenes y los datos clínicos deben estar vinculados mediante identificadores de caso.
+La configuración TITAN + Clínica + LR obtiene la mayor balanced accuracy del escenario de cinco clases, con un valor de 37.18%.
 
-Estos datos no se incluyen en el repositorio por razones de privacidad.
+### 8.2. Clasificación de cuatro clases
 
-### 9.2. Etapas de ejecución
+| Modelo | Accuracy | Balanced accuracy | F1-macro | AUC |
+|---|---:|---:|---:|---:|
+| TITAN + LR | 40.51 | 36.88 | 36.61 | 67.46 |
+| TITAN + Clínica + LR | 40.51 | 36.88 | 36.65 | 67.40 |
+| TITAN + SVM | 35.44 | 38.14 | 35.35 | 57.35 |
+| TITAN + Clínica + SVM | 35.44 | 38.14 | 35.35 | 57.40 |
+| PRISM2 + LR | 36.71 | 33.91 | 33.45 | 58.87 |
+| PRISM2 + Clínica + LR | 36.71 | 33.91 | 33.41 | 59.14 |
+| PRISM2 + SVM | 48.10 | 46.98 | 45.27 | 56.35 |
+| PRISM2 + Clínica + SVM | 48.10 | 46.98 | 45.27 | 56.27 |
 
-El proyecto se organiza en cuatro etapas:
+PRISM2 con SVM obtiene la mayor balanced accuracy del escenario de cuatro clases, alcanzando 46.98%, tanto en su configuración visual como multimodal.
 
-| Etapa                 | Descripción                                                       | Código principal                                                                               |
-| --------------------- | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
-| 1. Preparación       | Revisar imágenes, detectar tejido y preparar las etiquetas.       | `scripts/detectar_tejido.py`, `scripts/crear_target_grade_group.py`                         |
-| 2. Extracción visual | Obtener representaciones histopatológicas mediante CONCH y TITAN. | `scripts/procesar_titan_masivo.py`                                                            |
-| 3. Integración       | Relacionar embeddings visuales y variables clínicas.              | `scripts/crear_dataset_fusion_multimodal.py`                                                  |
-| 4. Evaluación        | Entrenar y comparar clasificadores visuales y multimodales.        | `scripts/evaluacion_4clases_sin_cores.py`, `scripts/comparar_modelos_simples_nested_4gg.py` |
+TITAN con regresión logística visual obtiene la mayor AUC de este escenario, con 67.46%.
 
-Los scripts corresponden a las implementaciones desarrolladas durante la investigación.
+### 8.3. Interpretación comparativa
 
-Antes de reutilizarlos con un nuevo conjunto de datos, se deben revisar sus entradas y adaptar las referencias a los archivos correspondientes.
+Los resultados muestran que el comportamiento de las representaciones depende de la interacción entre:
 
-### 9.3. Experimentos complementarios
+- El modelo fundacional.
+- El clasificador posterior.
+- La definición de la variable objetivo.
+- La información clínica incorporada.
 
-Se incluyen implementaciones para analizar el aporte de las variables clínicas:
+No se identifica un modelo fundacional universalmente superior en todas las configuraciones.
 
-- `scripts/ablacion_clinica_4gg.py`: análisis de ablación clínica.
-- `scripts/permutacion_clinica_4gg.py`: análisis de importancia mediante permutación.
+Los escenarios de cuatro y cinco clases representan problemas de clasificación diferentes y no deben compararse directamente como si fueran una misma tarea.
 
-El script de permutación presenta una inconsistencia conocida en el registro final por fold, que debe revisarse antes de reutilizar ese resumen.
+### 8.4. Incertidumbre mediante bootstrap
 
-Esto no afecta los resultados principales de permutación y las predicciones OOF obtenidas en la ejecución original.
+Se realizaron comparaciones pareadas utilizando 10.000 remuestreos bootstrap sobre las predicciones OOF.
 
-### 9.4. Consideraciones para reproducir los resultados
+| Comparación visual | Diferencia de BA PRISM2 - TITAN | IC 95% |
+|---|---:|---:|
+| LR, cinco clases | -4.75 pp | [-22.04, 12.84] |
+| SVM, cuatro clases | +8.84 pp | [-8.07, 25.67] |
 
-Para comparar nuevos experimentos con los resultados presentados en este trabajo, es importante mantener:
+Ambos intervalos incluyen cero.
 
-- La misma definición de las cuatro clases, agrupando GG4 y GG5.
-- La exclusión del número de cores como predictor.
-- La separación de pacientes entre entrenamiento y evaluación.
-- El ajuste del escalamiento y PCA exclusivamente sobre los datos de entrenamiento.
-- El protocolo de cinco folds externos estratificados.
-- Las mismas métricas de evaluación.
+Por lo tanto, los resultados no permiten establecer una superioridad concluyente de un modelo fundacional sobre el otro.
 
-La reproducción exacta requiere recuperar los datos autorizados y verificar las dependencias utilizadas por los scripts.
+Esto tampoco constituye evidencia de equivalencia entre los modelos.
 
----
+### 8.5. Aporte de la información clínica
 
-## 10. Limitaciones
+La incorporación de las variables clínicas produjo cinco cambios de clasificación entre 632 comparaciones pareadas de predicciones visuales y multimodales.
 
-Las principales limitaciones de la investigación son:
+Esto representa aproximadamente un 0.79% de las comparaciones.
 
-**Tamaño de muestra:** la cohorte contiene 79 pacientes, lo que limita la precisión de las estimaciones y la capacidad de generalización.
+Bajo las configuraciones estudiadas, no se observa una mejora consistente asociada a la incorporación de información clínica.
 
-**Desbalance de clases:** la distribución de los Grade Groups no es uniforme.
+Este resultado no implica que las variables clínicas carezcan de relevancia médica.
 
-**Información clínica limitada:** las variables disponibles pueden no capturar toda la información necesaria para complementar las representaciones histopatológicas.
-
-**Riesgo de fuga de información:** algunas variables exploradas en experimentos secundarios pueden contener información posterior o estrechamente relacionada con el diagnóstico histopatológico.
-
-**Validación interna:** los resultados corresponden a evaluaciones dentro de la cohorte disponible; no constituyen una validación clínica externa.
-
-**Dependencia de datos restringidos:** la reproducción completa requiere acceso institucional a los datos originales.
-
----
-
-## 11. Continuación de la investigación
-
-Este proyecto está organizado para facilitar su ampliación por otros estudiantes.
-
-### 11.1. Reproducción del baseline
-
-Antes de incorporar nuevas arquitecturas, se recomienda reproducir los resultados finales de cuatro clases y verificar que se mantienen los mismos criterios de inclusión, etiquetas, particiones y métricas.
-
-### 11.2. Comparación con otros modelos fundacionales
-
-Una línea de continuación es comparar las representaciones de TITAN con las de modelos fundacionales posteriores, como PRISM2.
-
-Para realizar una comparación controlada se recomienda:
-
-- Mantener los mismos 79 pacientes, siempre que exista información suficiente para ambos modelos.
-- Conservar las cuatro clases experimentales.
-- Utilizar las mismas particiones de validación cruzada.
-- Mantener las mismas variables clínicas.
-- Ajustar PCA y otros transformadores exclusivamente con datos de entrenamiento.
-- Evaluar los modelos mediante las mismas métricas.
-- Documentar las diferencias inevitables entre los procedimientos de extracción visual de cada modelo.
-
-La extracción de embeddings de PRISM2 requiere seguir su implementación oficial y respetar las condiciones de acceso y licencia.
-
-**Estado actual:** la comparación con PRISM2 es una línea de trabajo propuesta, no un resultado experimental consolidado de este repositorio.
-
-### 11.3. Otras líneas futuras
-
-Se recomienda investigar:
-
-- Cohortes más grandes y balanceadas.
-- Variables clínicas disponibles antes del diagnóstico histopatológico.
-- Estrategias alternativas de fusión multimodal.
-- Métodos de calibración y estimación de incertidumbre.
-- Interpretabilidad de las predicciones.
-- Validación en datos externos, previa autorización institucional.
+Su interpretación debe limitarse a las variables, representaciones, clasificadores y cohorte utilizados en esta investigación.
 
 ---
 
-## 12. Consideraciones éticas y licencias
+## 9. Explicabilidad mediante SHAP
 
-Este repositorio se destina exclusivamente a investigación académica.
+### 9.1. Objetivo
 
-Los datos de pacientes deben mantenerse en los sistemas institucionales autorizados.
+Se incorpora SHAP (SHapley Additive exPlanations) como herramienta complementaria para estudiar la contribución de las características visuales y clínicas a las puntuaciones de los clasificadores.
 
-El código propio de esta investigación no implica derechos de redistribución sobre los modelos fundacionales utilizados.
+El análisis final compara:
 
-Los usuarios que deseen reproducir o ampliar los experimentos deben consultar las licencias originales de TITAN, CONCH y cualquier otro modelo incorporado.
+- TITAN + Clínica + LR.
+- PRISM2 + Clínica + LR.
 
-No se permite interpretar las predicciones experimentales como diagnósticos clínicos ni utilizarlas para orientar decisiones sobre pacientes.
+Ambas configuraciones corresponden al escenario de cinco clases.
+
+### 9.2. Procedimiento
+
+Se utiliza SHAP LinearExplainer con un conjunto de referencia formado exclusivamente por los pacientes de entrenamiento del fold externo correspondiente.
+
+Para cada fold:
+
+1. Se recuperan los hiperparámetros seleccionados en la evaluación original.
+2. Se reconstruye el pipeline experimental.
+3. Se ajusta utilizando los pacientes de entrenamiento.
+4. Se verifican las predicciones frente a las predicciones OOF originales.
+5. Se transforman las características de entrenamiento y evaluación.
+6. Se calculan las explicaciones SHAP sobre los pacientes de evaluación.
+7. Se verifica la propiedad aditiva de las explicaciones.
+
+Las explicaciones se calculan sobre las puntuaciones lineales del clasificador anteriores a la transformación softmax.
+
+### 9.3. Auditoría de reproducibilidad
+
+| Indicador | Resultado |
+|---|---:|
+| Pacientes únicos | 79 |
+| Modelos evaluados | 2 |
+| Folds externos verificados | 10 |
+| Predicciones explicadas | 158 |
+| Características transformadas por paciente | 37 |
+| Registros SHAP individuales | 29.230 |
+| Coincidencia de clasificaciones originales | 100% |
+| Diferencia máxima de probabilidades | 1.11e-16 |
+
+La reconstrucción de los clasificadores reprodujo las predicciones originales dentro de la precisión numérica.
+
+### 9.4. Contribución por modalidad
+
+Las proporciones agregadas de contribución SHAP absoluta para la clase predicha fueron:
+
+| Modelo | Visual | Clínica |
+|---|---:|---:|
+| TITAN + Clínica + LR | 99.525% | 0.475% |
+| PRISM2 + Clínica + LR | 99.637% | 0.363% |
+
+Ambas configuraciones presentan un predominio de las características visuales.
+
+### 9.5. Importancia de variables clínicas
+
+Considerando las explicaciones correspondientes a las cinco clases:
+
+| Variable | TITAN | PRISM2 |
+|---|---:|---:|
+| Edad al diagnóstico | 0.020573 | 0.030379 |
+| Diagnóstico clínico | 0.009812 | 0.013615 |
+
+La edad al diagnóstico presenta una mayor importancia SHAP absoluta que el grupo de diagnóstico clínico en ambos clasificadores.
+
+Los valores absolutos entre modelos deben interpretarse con precaución debido a las diferencias en las escalas de sus puntuaciones y en los hiperparámetros seleccionados.
+
+### 9.6. Alcance y limitaciones
+
+SHAP permite analizar el comportamiento de los clasificadores posteriores, pero no explica directamente los mecanismos internos de TITAN o PRISM2.
+
+Las características visuales corresponden a componentes principales, no a regiones histológicas directamente identificables.
+
+Los componentes PCA se ajustan de manera independiente en cada fold, por lo que no deben interpretarse como características equivalentes entre particiones.
+
+Las contribuciones agregadas también dependen del número de características pertenecientes a cada modalidad.
+
+Las explicaciones SHAP no constituyen evidencia causal ni validación clínica.
+
+### 9.7. Implementación
+
+El código de la evaluación comparativa se encuentra en:
+
+```text
+prism2/scripts/explicabilidad_shap_comparativa.py
+```
+
+Los resultados individuales se mantienen fuera del repositorio por razones de confidencialidad.
 
 ---
 
-## 13. Orientación para el siguiente memorista
+## 10. Estructura del repositorio
+
+```text
+Proyecto_titulo/
+|
+|-- README.md
+|-- .gitignore
+|
+|-- scripts/
+|   |-- auditar_wsi.py
+|   |-- revisar_magnificacion.py
+|   |-- detectar_tejido.py
+|   |-- auditar_tejido.py
+|   |-- extraer_conch_prueba.py
+|   |-- procesar_titan_masivo.py
+|   |-- agregar_embeddings_por_caso.py
+|   |-- crear_dataset_tabular.py
+|   |-- crear_target_grade_group.py
+|   |-- crear_dataset_fusion_multimodal.py
+|   |-- comparar_modelos_simples_nested.py
+|   |-- comparar_modelos_simples_nested_4gg.py
+|   |-- comparar_modelos_clinicos.py
+|   |-- ablacion_clinica_4gg.py
+|   |-- permutacion_clinica_4gg.py
+|   |-- explicabilidad_shap_multimodal.py
+|   |-- explicabilidad_shap_oof.py
+|   `-- ...
+|
+|-- prism2/
+|   `-- scripts/
+|       |-- probar_virchow2_wsi.py
+|       |-- piloto_prism2_completo.py
+|       |-- procesar_prism2_masivo.py
+|       |-- agregar_embeddings_por_caso.py
+|       |-- comparar_titan_prism2.py
+|       `-- explicabilidad_shap_comparativa.py
+|
+|-- modelo_multimodal/
+|   `-- src/
+|       |-- dataset.py
+|       |-- modelo.py
+|       |-- entrenar_visual_cv.py
+|       |-- entrenar_multimodal_cv.py
+|       `-- ...
+|
+`-- resultados/
+    `-- cierre_experimental/
+        `-- 06_graficos/
+```
+
+### 10.1. Código principal
+
+La comparación experimental definitiva se encuentra en:
+
+```text
+prism2/scripts/comparar_titan_prism2.py
+```
+
+La explicabilidad comparativa definitiva se encuentra en:
+
+```text
+prism2/scripts/explicabilidad_shap_comparativa.py
+```
+
+### 10.2. Código histórico
+
+Los directorios `scripts/` y `modelo_multimodal/src/` contienen implementaciones desarrolladas durante distintas etapas de la investigación.
+
+No todos los scripts corresponden a la configuración experimental definitiva.
+
+Su conservación permite estudiar la evolución metodológica y recuperar decisiones adoptadas durante el desarrollo.
+
+### 10.3. Archivos locales excluidos
+
+Los siguientes recursos pueden existir en el entorno institucional, pero no se distribuyen mediante GitHub:
+
+- `preparacion/`: datos y archivos de preparación.
+- `titan/`: implementación externa y pesos.
+- `prism2/embeddings/`: representaciones visuales.
+- `prism2/resultados/`: resultados experimentales.
+- `prism2/logs/`: registros de ejecución.
+- `resultados_finales_cierre/`: resultados consolidados.
+- `dashboard_memoria/`: visualizaciones locales.
+- Entornos virtuales y respaldos comprimidos.
+
+---
+
+## 11. Reproducción de los experimentos
+
+### 11.1. Requisitos generales
+
+La reproducción completa requiere:
+
+- Acceso institucional autorizado a las WSI.
+- Datos clínicos y etiquetas Grade Group.
+- Identificadores de caso para vincular modalidades.
+- Acceso autorizado a los modelos fundacionales.
+- Entorno Python compatible.
+- Dependencias específicas de extracción histopatológica.
+- Recursos computacionales adecuados.
+
+El repositorio permite revisar el código y la metodología, pero no contiene todos los recursos necesarios para ejecutar el flujo completo de manera independiente.
+
+### 11.2. Dependencias verificadas
+
+El entorno utilizado para el cierre de explicabilidad comparativa contiene:
+
+| Dependencia | Versión |
+|---|---|
+| Python | 3.10 |
+| NumPy | 2.2.6 |
+| Pandas | 2.3.3 |
+| Scikit-learn | 1.7.2 |
+| SciPy | 1.15.3 |
+| Matplotlib | 3.10.9 |
+| SHAP | 0.49.1 |
+
+Estas versiones corresponden al entorno verificado durante el análisis final de SHAP.
+
+La extracción de embeddings puede requerir dependencias adicionales y entornos específicos de cada modelo.
+
+### 11.3. Orden metodológico
+
+| Etapa | Implementación principal |
+|---|---|
+| Auditoría de imágenes | `scripts/auditar_wsi.py` |
+| Detección de tejido | `scripts/detectar_tejido.py` |
+| Extracción TITAN | `scripts/procesar_titan_masivo.py` |
+| Extracción PRISM2 | `prism2/scripts/procesar_prism2_masivo.py` |
+| Agregación TITAN | `scripts/agregar_embeddings_por_caso.py` |
+| Agregación PRISM2 | `prism2/scripts/agregar_embeddings_por_caso.py` |
+| Preparación multimodal | `scripts/crear_dataset_fusion_multimodal.py` |
+| Comparación final | `prism2/scripts/comparar_titan_prism2.py` |
+| Explicabilidad final | `prism2/scripts/explicabilidad_shap_comparativa.py` |
+
+Antes de ejecutar los scripts se deben revisar las rutas, entradas, configuraciones y requisitos de cada implementación.
+
+### 11.4. Comparación experimental
+
+Desde el directorio raíz del proyecto, utilizando el entorno institucional configurado:
+
+```bash
+prism2/.venv/bin/python prism2/scripts/comparar_titan_prism2.py
+```
+
+Este procedimiento requiere disponer previamente de los embeddings consolidados y de los datos clínicos autorizados.
+
+### 11.5. Explicabilidad comparativa
+
+Una vez disponibles los resultados originales de la comparación:
+
+```bash
+prism2/.venv/bin/python prism2/scripts/explicabilidad_shap_comparativa.py
+```
+
+El script verifica las predicciones originales antes de consolidar las explicaciones.
+
+Si la auditoría no cumple los criterios establecidos, la ejecución se detiene.
+
+Para reproducir los resultados se recomienda conservar la configuración original del entorno numérico y de los hilos de procesamiento.
+
+### 11.6. Consideraciones de reproducibilidad
+
+Se deben mantener:
+
+- La misma cohorte de pacientes.
+- Las definiciones originales de cuatro y cinco clases.
+- Las variables clínicas seleccionadas.
+- Las mismas particiones externas e internas.
+- Los procedimientos de preprocesamiento.
+- La configuración de PCA.
+- Los hiperparámetros evaluados.
+- Las métricas de clasificación.
+- Las versiones de las dependencias.
+
+La configuración de bibliotecas numéricas y procesamiento paralelo puede introducir diferencias en la reconstrucción de los clasificadores.
+
+### 11.7. Experimentos históricos
+
+Se conservan scripts de ablación y permutación clínica.
+
+El script histórico `scripts/permutacion_clinica_4gg.py` presenta una inconsistencia conocida en el registro final por fold.
+
+Este resumen debe revisarse antes de reutilizarlo.
+
+Los experimentos históricos deben distinguirse de la comparación consolidada entre TITAN y PRISM2.
+
+---
+
+## 12. Limitaciones de la investigación
+
+### Tamaño de la cohorte
+
+La evaluación utiliza 79 pacientes, lo que limita la precisión de las estimaciones y la capacidad de generalización.
+
+### Desbalance de clases
+
+La distribución de Grade Groups es heterogénea, especialmente en las categorías de menor representación.
+
+### Información clínica limitada
+
+La configuración principal incorpora únicamente dos variables clínicas.
+
+Los resultados no permiten generalizar sobre el valor de otras variables clínicas o estrategias de integración.
+
+### Reducción dimensional
+
+PCA conserva direcciones de variabilidad, pero no garantiza preservar todas las características discriminativas relevantes para la clasificación.
+
+### Estrategia de integración
+
+La concatenación constituye una estrategia específica de fusión y no representa todas las posibilidades de aprendizaje multimodal.
+
+### Validación interna
+
+La evaluación corresponde a la cohorte disponible.
+
+No existe validación clínica externa dentro del alcance de esta investigación.
+
+### Explicabilidad
+
+SHAP se aplica a los clasificadores de regresión logística y no proporciona una localización espacial de las regiones histopatológicas responsables de las predicciones.
+
+### Dependencia de datos restringidos
+
+La reproducción completa requiere acceso institucional autorizado a los datos originales.
+
+---
+
+## 13. Continuación de la investigación
+
+El proyecto proporciona una base metodológica para futuras investigaciones sobre modelos fundacionales y aprendizaje multimodal en histopatología.
+
+Entre las posibles líneas de continuación se encuentran:
+
+1. Evaluar los modelos sobre cohortes más grandes y diversas.
+2. Incorporar variables clínicas adicionales con disponibilidad temporal verificada.
+3. Estudiar estrategias alternativas de integración multimodal.
+4. Evaluar mecanismos de clasificación ordinal.
+5. Investigar métodos de calibración e incertidumbre.
+6. Desarrollar explicaciones espaciales vinculadas a regiones histopatológicas.
+7. Comparar nuevas representaciones fundacionales.
+8. Realizar validación externa bajo las autorizaciones correspondientes.
+
+Estas líneas corresponden a posibles extensiones y no constituyen experimentos pendientes de la evaluación final de esta memoria.
+
+---
+
+## 14. Orientación para futuros memoristas
 
 Se recomienda comenzar en el siguiente orden:
 
-1. Leer este README para comprender el alcance y las decisiones metodológicas.
-2. Revisar `modelo_multimodal/src/` para conocer las arquitecturas iniciales.
-3. Revisar `scripts/evaluacion_4clases_sin_cores.py` para identificar la evaluación neuronal final.
-4. Revisar `scripts/comparar_modelos_simples_nested_4gg.py` para comprender la comparación con clasificadores clásicos.
-5. Estudiar los gráficos agregados de `resultados/cierre_experimental/06_graficos/`.
-6. Obtener acceso institucional a los datos antes de intentar reproducir los experimentos.
-7. Confirmar las dependencias, rutas y particiones utilizadas.
-8. Crear experimentos nuevos en directorios separados, sin sobrescribir los resultados originales.
+1. Leer este README y comprender el alcance de la investigación.
+2. Estudiar los fundamentos de patología digital y modelos fundacionales.
+3. Revisar el flujo de preparación de imágenes.
+4. Examinar las implementaciones de TITAN y PRISM2.
+5. Revisar `prism2/scripts/comparar_titan_prism2.py`.
+6. Comprender la validación cruzada anidada y el ajuste de los transformadores.
+7. Revisar `prism2/scripts/explicabilidad_shap_comparativa.py`.
+8. Consultar los experimentos históricos cuando resulte pertinente.
+9. Obtener las autorizaciones institucionales necesarias.
+10. Crear nuevas configuraciones en directorios independientes, sin sobrescribir los resultados originales.
 
-El propósito de este repositorio es preservar tanto los avances como las decisiones y limitaciones de la investigación, de manera que futuros trabajos puedan construir sobre una base documentada.
+El propósito del repositorio es conservar tanto las implementaciones como las decisiones metodológicas y limitaciones identificadas durante la investigación.
 
 ---
 
-**Contacto académico:** a través de la Universidad de los Andes y los canales institucionales correspondientes.
+## 15. Consideraciones éticas y licencias
 
-**Última actualización:** noviembre de 2026.
+Este repositorio se destina exclusivamente a investigación académica.
+
+Los datos de pacientes deben permanecer en sistemas institucionales autorizados.
+
+El código propio desarrollado durante esta investigación no implica derechos de redistribución sobre los modelos fundacionales utilizados.
+
+Las implementaciones externas y sus pesos están sujetos a sus respectivas licencias y condiciones de acceso.
+
+Los resultados experimentales no deben interpretarse como diagnósticos médicos ni utilizarse para orientar decisiones clínicas.
+
+---
+
+## 16. Estado final del proyecto
+
+| Etapa | Estado |
+|---|---|
+| Estudio de modelos fundacionales | Desarrollado |
+| Preparación histopatológica | Finalizada |
+| Extracción TITAN | Finalizada |
+| Extracción PRISM2 | Finalizada |
+| Integración multimodal | Finalizada |
+| Comparación experimental | Finalizada |
+| Evaluación de cuatro y cinco clases | Finalizada |
+| Análisis de estabilidad | Finalizado |
+| Bootstrap | Finalizado |
+| Explicabilidad SHAP comparativa | Finalizada |
+| Auditoría de reproducibilidad SHAP | Finalizada |
+| Redacción de la memoria | En desarrollo |
+
+La etapa experimental se cerró el 8 de diciembre de 2026.
+
+El trabajo restante corresponde principalmente a la documentación, interpretación y redacción académica de la investigación.
+
+---
+
+**Autora:** Sofía Castelli
+
+**Profesor guía:** Miguel Carrasco
+
+**Institución:** Universidad de los Andes
+
+**Proyecto de Título — Ingeniería**
+
+**Última actualización:** 8 de diciembre de 2026
